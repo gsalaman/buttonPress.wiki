@@ -21,3 +21,13 @@ We want our class to be able to tell the client whether a certain button was pre
 # Anatomy of a class
 
 
+# Header file protections
+EVERY header file you make should have the following code:
+`#ifndef <FILENAME_H>`  
+`#define <FILENAME_H>`  
+`...`  
+`#endif // <FILENAME_H>`  
+
+What does this do?  This means the compiler will only define the things in the header file *once*...if it wasn't there, you'd have re-definitions of everything in the header file for each time someone included your .h...and the compiler doesn't like that. 
+
+
