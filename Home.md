@@ -19,6 +19,14 @@ We've also got a naming convention decision to make...do we want to use camel ca
 We want our class to be able to tell the client whether a certain button was pressed.  We can have the class set up the pin in question for the user.  The first implementation will have a basic "pressed" function...if the button is being pressed, it'll return true...otherwise it'll return false.  It will only count the first "down" as a press, so if the user is holding down the button, they'll only get one true return.
 
 # Anatomy of a class
+Here's the basic format of a class.  
+``    class <yourClassName>`  `
+``    {`    `
+``      public:  `   `
+``        <yourPublicMembers>`  `
+``      private:`  `
+``        <yourPrivateMembers>`    `
+``};`  `
 
 
 # Header file protections
