@@ -20,14 +20,16 @@ We want our class to be able to tell the client whether a certain button was pre
 
 # Anatomy of a class
 Here's the basic format of a class.  
-``    class <yourClassName>`  `
-``    {`    `
-``      public:  `   `
-``        <yourPublicMembers>`  `
-``      private:`  `
-``        <yourPrivateMembers>`    `
-``};`  `
 
+----
+class <yourClassName>
+{
+  public:  
+    <yourPublicMembers>
+  private:
+    <yourPrivateMembers>
+};
+----
 
 # Header file protections
 EVERY header file you make should have the following code:  
