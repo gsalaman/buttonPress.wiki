@@ -1,12 +1,12 @@
 # Logistics
 Libraries live in the "libraries" folder under wherever you store your sketches.  
-###
+
 The .h file is the header file.  This contains the external definitions for your library.  
-###
+
 The .cpp is the source file.  It contains the actual implementation of your library.  
-###
+
 In Arduino, all the filenames need to match the library directory.  For our example, we're going to make a "buttonPress" folder under libraries, and then put a buttonPress.cpp and buttonPress.h file under there.
-###
+
 The Arduino IDE doesn't really know about editing and creating libraries, so you'll need to use a different editor to edit those .cpp and .h files.
 
 
@@ -33,11 +33,13 @@ class <yourClassName>
 
 # Header file protections
 EVERY header file you make should have the following code:  
-`#ifndef <FILENAME_H>`  
-`#define <FILENAME_H>`  
-`...`  
-`#endif // <FILENAME_H>`  
 
+----
+#ifndef <FILENAME_H>  
+#define <FILENAME_H>
+...
+#endif // <FILENAME_H>
+----
 What does this do?  This means the compiler will only define the things in the header file *once*...if it wasn't there, you'd have re-definitions of everything in the header file for each time someone included your .h...and the compiler doesn't like that. 
 
 
