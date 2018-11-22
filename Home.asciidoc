@@ -19,7 +19,7 @@ We've also got a naming convention decision to make...do we want to use camel ca
 We want our class to be able to tell the client whether a certain button was pressed.  We can have the class set up the pin in question for the user.  The first implementation will have a basic "pressed" function...if the button is being pressed, it'll return true...otherwise it'll return false.  It will only count the first "down" as a press, so if the user is holding down the button, they'll only get one true return.
 
 # Anatomy of a class
-Here's the basic format of a class.  
+Here's the basic format of a class.  This goes in the .h file.
 
 ----
 class <yourClassName>
@@ -30,6 +30,37 @@ class <yourClassName>
     <yourPrivateMembers>
 };
 ----
+The public members are parts of the class that you want the client to be able to use.  It typically includes the functions and variables that you want to show to the world.
+
+The private members are the parts of the class that are internal...only the class itself will be able to access them.  One typical convention is to name all of the private members starting with an underbar, like this:
+----
+  private:
+     void _myPrivateFunction( void );
+----
+The implementation details for that class go into the .cpp (source file).  To define functions, you need to preface them with the class name, followed by two colons.  
+----
+<returnType> <myClassName>::<myFunctionName>( <paramType> <paramName> ... )
+{
+  <function implementation goes here>
+}
+----
+<returnType> is the standard function return type: void, int, etc...
+
+<myClassName> is the name of the class that you picked in the .h file.
+
+<myFunctionName> is the name of the function.
+
+Then you have a standard parameter list, just like any other function.  This can be empty, or void, or be a list of parameters.
+
+Here's an example we're going to use in our ButtonPress class:
+----
+bool ButtonPress::pressed( void )
+{
+. . .
+----
+This function takes no parameters, and returns a Boolean.
+
+One special function for the class is the constructor.
 
 # Header file protections
 EVERY header file you make should have the following code:  
