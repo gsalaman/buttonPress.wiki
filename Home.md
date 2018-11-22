@@ -22,7 +22,7 @@ We want our class to be able to tell the client whether a certain button was pre
 
 
 # Header file protections
-EVERY header file you make should have the following code:
+EVERY header file you make should have the following code:  
 `#ifndef <FILENAME_H>`  
 `#define <FILENAME_H>`  
 `...`  
