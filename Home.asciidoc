@@ -114,5 +114,68 @@ In the private section, we have two variables (both prepended with an underbar:
 
 - _lastState (which will tell the last state of the button).
 
-# Function definitions
-In the source file, we'll define these functions.  
+# The source file
+The first thing we need to do in the source file is access those class definitions we had in the header file...so we'll include "ButtonPress.h". 
+
+
+Next, we'll define the functions, starting with the constructor:
+
+----
+ButtonPress::ButtonPress(int pin)
+{
+    _pin = pin;
+}
+
+----
+
+Note this one is pretty simple; just take the passed in "pin" and make our private variable _pin match it.  (Note the underbar in the private variable...the parameter doesn't have that).
+
+
+Next comes our "begin" function:
+----
+void ButtonPress::begin( void )
+{
+    pinMode(_pin, INPUT_PULLUP);
+
+    _lastState = HIGH;
+}
+----
+Here we actually configure the pin we're gonna use as a pullup.  Since our pin is in pullup mode, it starts as "HIGH"...so we'll set _lastState as HIGH.
+
+Why not just do this in the constructor?  See the note above...it's an Arduino idosyncrocy.
+
+Last, but not least, the function that does all the work:  pressed.
+----
+bool ButtonPress::pressed( void )
+{
+    int  currentState;
+    bool pressed;
+
+    currentState = digitalRead(_pin);
+
+    if ((currentState == LOW) && (_lastState == HIGH))
+    {
+	pressed = true;
+    }
+    else
+    {
+	pressed = false;
+    }
+
+    _lastState = currentState;
+
+    return(pressed);
+}
+----
+This function reads our pin and compares the current value to the last read value.  If it was previously "HIGH" and is now "LOW", that means we just got a press, and we'll return true.
+
+
+Note that if someone is holding the button, the previous read will be "LOW", and the current read will also be "LOW", so it doesn't count as a press.
+
+
+# Client code
+
+
+
+
+
