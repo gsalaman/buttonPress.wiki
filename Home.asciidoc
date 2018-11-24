@@ -60,7 +60,13 @@ bool ButtonPress::pressed( void )
 ----
 This function takes no parameters, and returns a Boolean.
 
-One special function for the class is the constructor.
+One special function for the class is the constructor.  The constructor initializes your object, and is defined with the same name as your object.  Example for our ButtonPress class:
+----
+ButtonPress::ButtonPress(int pin)
+{
+----
+
+One advanced note about constructors and Arduino:  the constructor gets called during boot, but before the setup function.  Arduino is doing all kinds of other setup stuff in the background before calling setup...but after calling any global constructors.  This means if you want to do things like configure pins, they need to be done in a different function that's called from "setup"...you'll notice XBee and Serial and the LCD driver (amongst others) do this by making a "begin" function.
 
 # Header file protections
 EVERY header file you make should have the following code:  
