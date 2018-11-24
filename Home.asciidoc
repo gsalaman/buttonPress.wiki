@@ -108,3 +108,11 @@ In the public section, we have:
 
 - a "pressed" function, which is returning true or false.  This will be our logic to see whether the pin is pressed or not.  
 
+In the private section, we have two variables (both prepended with an underbar:
+
+- _pin (which will tell us which pin we're using)
+
+- _lastState (which will tell the last state of the button).
+
+# Function definitions
+In the source file, we'll define these functions.  
