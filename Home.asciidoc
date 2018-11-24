@@ -79,4 +79,32 @@ EVERY header file you make should have the following code:
 ----
 What does this do?  This means the compiler will only define the things in the header file *once*...if it wasn't there, you'd have re-definitions of everything in the header file for each time someone included your .h...and the compiler doesn't like that. 
 
+# ButtonPress's Header file
+So with all that, lets take a closer look at ButtonPress's header file:
+----
+#ifndef BUTTON_PRESS_H
+#define BUTTON_PRESS_H
+
+class ButtonPress
+{
+    public:
+	ButtonPress(int pin);
+	void begin( void );
+	bool pressed( void );
+
+    private:
+        int _pin;
+	int _lastState;
+};	
+
+#endif // BUTTON_PRESS_H
+----
+Note the header file protections at the top, followed by the class definition.
+In the public section, we have:  
+
+- the constructor (which takes a pin)  
+
+- a begin function  
+
+- a "pressed" function, which is returning true or false.  This will be our logic to see whether the pin is pressed or not.  
 
