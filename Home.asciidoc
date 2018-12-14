@@ -174,7 +174,38 @@ Note that if someone is holding the button, the previous read will be "LOW", and
 
 
 # Client code
+Here's a simple example that uses our new library.  In the main loop, we constantly check for "is the button pressed", and then print out the number of presses.
 
+----
+#include "buttonPress.h"
+#include "SoftwareSerial.h"
+
+#define BUTTON_PIN 10
+
+ButtonPress myButton(BUTTON_PIN);
+
+void setup() 
+{
+  Serial.begin(9600);
+  
+  myButton.begin();
+
+  Serial.println("Button press client initialized");
+}
+
+void loop() 
+{
+  static int num_presses = 0;
+
+  if (myButton.pressed())
+  {
+    num_presses++;
+    Serial.print("presses: ");
+    Serial.println(num_presses);
+  }
+
+}
+----
 
 
 
